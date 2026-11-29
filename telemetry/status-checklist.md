@@ -139,6 +139,14 @@ Catalogued for Sentry/ops — **not** Mixpanel/GA product lexicon. Emit only on 
 | `anam_calendar_stream_grant_failed` | `anam_calendar_stream_grant_failed` | Catalog 0.6.2; destinations `ops_only` | ops |
 | `anam_calendar_bookings_refresh_failed` | `anam_calendar_bookings_refresh_failed` | Catalog 0.6.2; destinations `ops_only` | ops |
 
+### Public calendar portal (in review)
+
+Catalog 0.7.0 reconciliation with the monorepo `@anam/telemetry` catalog. Status stays `in review` until the owner releases it for Mixpanel/GA.
+
+| Event (Current) | Edit | Comment | Status |
+| --- | --- | --- | --- |
+| `portal_error_boundary` | `portal_error_boundary` | Catalog 0.7.0; destinations `both`; anonymous FE error boundary | in review |
+
 ### Pageviews + stubs catálogo / matriz
 
 | Event (Current) | Edit | Comment | Status |
