@@ -615,6 +615,16 @@ events:
     where: fe
     props:
       - error_code
+  # Public calendar portal — anonymous FE error boundary (no PII / tokens / query secrets).
+  portal_error_boundary:
+    destinations: both
+    ga4_name: portal_error_boundary
+    where: fe
+    props:
+      - path
+      - digest
+      - error_name
+      - source
 aliases:
   signup: anam_signed_up
   sign_up: anam_signed_up
