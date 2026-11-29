@@ -3,6 +3,7 @@
 ## 0.7.0 — Calendar welcome and migration
 
 - Add calendar welcome, setup and migration-window events with bounded labels. Six reach Mixpanel and GA4; setup failures stay `ops_only`. Committed start and completion stay in `anam_calendar_adoption_changed`.
+- Reconcile the monorepo catalog: add `portal_error_boundary` (public calendar portal anonymous error boundary, `both`, `ga4_name: portal_error_boundary`). It was already defined and consumed by `@anam/telemetry` but missing from this catalog. Status `in review` until release.
 
 ## 0.6.5 — Account geography and Ana M 2.0
 

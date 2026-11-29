@@ -212,6 +212,14 @@ Approved by Christian on 2026-11-04. All three events are frontend-only and rele
 
 Committed account success remains server-owned. Abandonment is inferred from incomplete sequences, never asserted by page unload. See [signup](signup.md).
 
+## Public calendar portal error boundary (catalog 0.7.0)
+
+Anonymous frontend error boundary of the public calendar portal. Mixpanel and GA4 (`ga4_name: portal_error_boundary`). Carries no personal data, tokens or query secrets: only the route path, the error digest, the error name and the boundary source.
+
+| Event | Where | Props |
+| --- | --- | --- |
+| `portal_error_boundary` | fe | `path`, `digest?`, `error_name`, `source` |
+
 ## Calendar welcome and migration (catalog 0.7.0)
 
 Mixpanel and GA4, except `anam_calendar_setup_failed` (`ops_only`). `anam_calendar_adoption_changed` keeps the committed start and completion facts.
