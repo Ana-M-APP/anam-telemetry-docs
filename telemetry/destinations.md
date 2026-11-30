@@ -2,7 +2,7 @@
 
 **Status:** locked (ondas até #742 + prefs)  
 **Catálogo:** [`events.yaml`](./events.yaml) campo `destinations`  
-**Liberação:** só checklist [`status-checklist.md`](./status-checklist.md) **`live`**
+**Liberação:** checklist [`status-checklist.md`](./status-checklist.md) **`live`** — evento pedido por Christian já nasce `live`; legado espera a escolha dele
 
 ---
 
@@ -29,15 +29,15 @@ Intercom e Sentry **não** são valores de `destinations` no YAML de product eve
 | `ga4` | não | sim | Raro; acquisition-only |
 | `both` | sim | sim | Precisa `ga4_name` |
 | `ops_only` | não | não | Ops / logs — não Lexicon de produto (ex. inbox/calendar stream reliability → Sentry) |
-| `none` | não | não | **Suspenso** até Christian marcar `live` |
+| `none` | não | não | **Suspenso** — legado, HOLD ou evento não pedido, até Christian marcar `live` |
 
 Catalog **0.6.2** adds sparse FE `ops_only` events for inbox connection unavailable / rate limit and calendar stream grant / bookings refresh failures. Never emit on successful grant renewals or coalesced bookings GETs.
 
 ### Regra de allowlist (hard)
 
-1. Christian marca o evento `live` no checklist.
-2. Só então o YAML pode usar `mixpanel` / `ga4` / `both`.
-3. Enquanto `in review` → **`destinations: none`**. Sem flip silencioso.
+1. Evento que Christian **pede para implementar**: o pedido é a liberação. YAML com `mixpanel` / `ga4` / `both`, checklist `live` e instrumentação saem na mesma entrega.
+2. Evento **legado** (inventário antigo, HOLD, pageviews, stubs) ou **não pedido**: fica `in review` → **`destinations: none`** até Christian marcar `live` no checklist.
+3. YAML e checklist mudam no mesmo PR. Sem flip silencioso.
 
 Staging ≠ produção (projetos Mixpanel e property/stream GA4 separados). Sem secret → NoOp. Sem `PUBLIC_*` / kill-switch env de “ligar telemetria”.
 

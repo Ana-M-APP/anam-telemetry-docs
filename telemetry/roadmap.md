@@ -64,7 +64,7 @@ Detalhe normativo: [`naming.md`](./naming.md) · [`identity.md`](./identity.md) 
 - Sem PII clínica em props; telemetria fail-open
 - Intercom CDAs precisam existir no workspace (manual) — ver [`identity.md`](./identity.md)
 - GA4 dual names nativos (`login`, `purchase`) OK
-- Só checklist `live` → Mixpanel/GA
+- Só checklist `live` → Mixpanel/GA. Evento pedido por Christian já entra `live`; legado e não pedido esperam a escolha dele
 
 ---
 

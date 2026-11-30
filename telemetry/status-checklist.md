@@ -3,7 +3,9 @@
 **SoT:** este arquivo em `Ana-M-APP/anam-telemetry-docs`. Edite **Edit** + **Comment**.
 Índice: [`README.md`](./README.md).
 
-Status `live` = **liberado por Christian** para Mixpanel/GA (develop pós [#730](https://github.com/Ana-M-APP/anam-monorepo/pull/730)/[#735](https://github.com/Ana-M-APP/anam-monorepo/pull/735)/[#737](https://github.com/Ana-M-APP/anam-monorepo/pull/737); catálogo `0.4.1` em [#742](https://github.com/Ana-M-APP/anam-monorepo/pull/742)). Status `in review` = **suspenso** de Mixpanel/GA (`destinations: none`) até liberação explícita — HOLD / matriz pendente / pageviews / stubs.
+Status `live` = **liberado por Christian** para Mixpanel/GA (develop pós [#730](https://github.com/Ana-M-APP/anam-monorepo/pull/730)/[#735](https://github.com/Ana-M-APP/anam-monorepo/pull/735)/[#737](https://github.com/Ana-M-APP/anam-monorepo/pull/737); catálogo `0.4.1` em [#742](https://github.com/Ana-M-APP/anam-monorepo/pull/742)). Status `in review` = **suspenso** de Mixpanel/GA (`destinations: none`) até liberação explícita — legado / HOLD / matriz pendente / pageviews / stubs.
+
+Evento que Christian pede para implementar entra direto como `live` (Comment: `Requested AAAA-MM-DD`) e sobe na mesma entrega. A marcação manual vale só para legado e para eventos que ninguém pediu.
 
 Só **eventos** neste arquivo. Identidade / People / Intercom / Sentry → [`identity.md`](./identity.md). Naming → [`naming.md`](./naming.md). Destinos → [`destinations.md`](./destinations.md). Roadmap → [`roadmap.md`](./roadmap.md). Machine SoT → [`events.yaml`](./events.yaml) · espelho [`events.md`](./events.md).
 

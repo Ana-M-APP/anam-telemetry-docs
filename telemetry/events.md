@@ -4,8 +4,10 @@
 **Machine SoT:** [`events.yaml`](./events.yaml) — typed codegen reads YAML only.
 **Repo:** `Ana-M-APP/anam-telemetry-docs` (authoritative). Consumer package: `@anam/telemetry`.
 
-**Policy:** only Christian-liberated checklist `live` events fan out to Mixpanel/GA4.
-HOLD / in-review catalog rows use `destinations: none` (suspended).
+**Policy:** only checklist `live` events fan out to Mixpanel/GA4. An event Christian asks
+to implement is `live` from its first delivery: real destination, checklist row and
+instrumentation ship together. Legacy, HOLD and unrequested events stay in review with
+`destinations: none` (suspended) until Christian selects them.
 **Prop allowlist (0.4.3):** each live event declares `props:` in YAML. Mixpanel/GA
 adapters strip every host prop not on that list before track. Adapter envelope
 (`environment`, `source`, `event_version`) and Mixpanel Group key
