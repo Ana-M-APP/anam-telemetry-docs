@@ -33,12 +33,13 @@ src/catalog/generated.ts  →  publish @anam/telemetry  →  apps pinam versão
 2. **Editar** [`events.yaml`](./events.yaml):
    - Nova chave em `events:` (`anam_*` snake_case).
    - Campos: `destinations`, `where` (`fe` \| `be` \| `both`), `ga4_name` se GA4/both.
-   - **Novos eventos começam com `destinations: none`** até Christian marcar `live`.
+   - **Evento pedido por Christian** (a tarefa manda implementar): já entra com o destino real (`mixpanel` / `ga4` / `both`). O pedido é a liberação.
+   - **Evento não pedido** (sugestão de engenharia ou de um agente) e **evento legado**: `destinations: none` até Christian escolher.
    - Rename/legado → entrada em `aliases:`.
    - Sucesso agora server-only → nome FE antigo em `fe_suppressed:`.
    - Bump `catalog.version` (additive = minor; breaking allowlist/schema = major).
 3. **Espelho** [`events.md`](./events.md) — tabela/descrição para review.
-4. **Checklist** [`status-checklist.md`](./status-checklist.md) — linha Edit/Comment/Status (`in review` até liberação).
+4. **Checklist** [`status-checklist.md`](./status-checklist.md) — linha Edit/Comment/Status. Evento pedido: `live`, com `Requested AAAA-MM-DD` no Comment. Evento não pedido ou legado: `in review`.
 5. **PR** neste repo → merge em `main`.
 6. **Em anam-telemetry:**
    ```bash
@@ -48,7 +49,9 @@ src/catalog/generated.ts  →  publish @anam/telemetry  →  apps pinam versão
    ```
 7. **Publicar** `@anam/telemetry` (semver alinhado) e subir pin no monorepo.
 8. **Instrumentar** (`eventTracker.track('…', props)` / helpers Stripe) — só depois do nome existir no catálogo tipado (senão allowlist bloqueia).
-9. Quando Christian marcar **`live`**: atualizar checklist **e** YAML `destinations` no mesmo PR de liberação (sem flip silencioso).
+9. Evento que ficou `in review` (legado ou não pedido): quando Christian escolher liberar, atualizar checklist **e** YAML `destinations` no mesmo PR (sem flip silencioso).
+
+> Ao entregar eventos pedidos, não pare em “mapeado no catálogo”. A entrega só está completa com destino real no YAML, linha `live` no checklist e emissão no código.
 
 ---
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Requested events ship live
+
+- Change the release policy. An event Christian asks to implement is `live` from its first delivery: real destination in the YAML, checklist row and instrumentation ship together. Legacy, HOLD, pageview, stub and unrequested events stay `in review` with `destinations: none` until he selects them. No event, property or destination changed; catalog version stays `0.7.0`.
+
 ## 0.7.0 — Calendar welcome and migration
 
 - Add calendar welcome, setup and migration-window events with bounded labels. Six reach Mixpanel and GA4; setup failures stay `ops_only`. Committed start and completion stay in `anam_calendar_adoption_changed`.

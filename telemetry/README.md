@@ -34,9 +34,13 @@ Cursor rules no repo (apontam para estes contratos):
 | Status | Significado | Destinos no YAML |
 | --- | --- | --- |
 | **`live`** | Liberado por Christian para Mixpanel e/ou GA4 | `mixpanel` \| `ga4` \| `both` |
-| **`in review`** | Suspenso (HOLD / matriz / pageviews / stubs) | **`none`** até liberação explícita |
+| **`in review`** | Suspenso (legado / HOLD / matriz / pageviews / stubs) | **`none`** até liberação explícita |
 
-Só eventos marcados `live` no [`status-checklist.md`](./status-checklist.md) podem fan-out para Mixpanel/GA. Não “ligar” destino no YAML sem atualizar o checklist.
+**Pedido = liberação.** Um evento que Christian pede para implementar entra no catálogo já com o destino real, no checklist como `live`, e é instrumentado na mesma entrega. Não fica aguardando uma marcação posterior.
+
+**Legado continua fechado.** Eventos do inventário antigo, HOLD, pageviews, stubs e qualquer evento que ninguém pediu (proposto por engenharia ou por um agente por conta própria) ficam `in review` / `destinations: none` até Christian escolher quais sobem.
+
+YAML e checklist mudam sempre no mesmo PR: nunca “ligar” destino no YAML sem a linha correspondente no checklist.
 
 ---
 
@@ -58,7 +62,7 @@ Detalhe: [`naming.md`](./naming.md) · [`destinations.md`](./destinations.md) ·
 ## Como adicionar um evento (resumo)
 
 1. Editar [`events.yaml`](./events.yaml) (+ bump `catalog.version`) e espelho em [`events.md`](./events.md).
-2. Atualizar [`status-checklist.md`](./status-checklist.md) — novos eventos começam `in review` / `destinations: none` até Christian marcar `live`.
+2. Atualizar [`status-checklist.md`](./status-checklist.md) — evento pedido por Christian entra `live` com o destino real; evento não pedido ou legado entra `in review` / `destinations: none`.
 3. PR neste repo → merge em `main`.
 4. Em `anam-telemetry`: `catalog:sync` → `catalog:generate` → publish `@anam/telemetry`.
 5. Instrumentar no monorepo **depois** do nome existir no catálogo tipado.
