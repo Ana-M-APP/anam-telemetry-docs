@@ -93,6 +93,23 @@ Só **eventos** neste arquivo. Identidade / People / Intercom / Sentry → [`ide
 | `anam_calendar_migration_retry_clicked` | Mixpanel + GA4 | Intent to retry, not success. Liberated 2026-11-24. | live |
 | `anam_calendar_setup_failed` | ops_only | Catalog 0.7.0; never Mixpanel or GA4. | ops |
 
+### Calendar usage (0.8.0)
+
+Requested 2026-11-29. Mixpanel only.
+
+| Event | Destination | Decision | Status |
+| --- | --- | --- | --- |
+| `anam_calendar_booking_created` | Mixpanel | Server, once per accepted command. Session or personal event; recurring or not. Requested 2026-11-29. | live |
+| `anam_calendar_booking_rescheduled` | Mixpanel | Server. Scope of the move. Requested 2026-11-29. | live |
+| `anam_calendar_booking_cancelled` | Mixpanel | Server. One occurrence or the whole booking. Requested 2026-11-29. | live |
+| `anam_calendar_request_decided` | Mixpanel | Server. Approved or declined by the professional; automatic expiry is not counted. Requested 2026-11-29. | live |
+| `anam_calendar_settings_updated` | Mixpanel | Server. Which settings area was saved. Requested 2026-11-29. | live |
+| `anam_calendar_public_link_changed` | Mixpanel | Server. Public page turned on or off. Requested 2026-11-29. | live |
+| `anam_calendar_connection_changed` | Mixpanel | Server. Provider connection started, restarted or removed. Requested 2026-11-29. | live |
+| `anam_calendar_availability_block_changed` | Mixpanel | Server. Blocked time created or removed. Requested 2026-11-29. | live |
+| `anam_calendar_view_changed` | Mixpanel | Browser. View chosen in the toolbar. Requested 2026-11-29. | live |
+| `anam_calendar_booking_link_copied` | Mixpanel | Browser. Public or patient link copied. Requested 2026-11-29. | live |
+
 ## 5. Backlog / not live
 
 HOLD wave-1 (ainda emitidos com nome inventário antigo), pageviews, stubs de catálogo / matriz pendente.

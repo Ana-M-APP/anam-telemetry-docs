@@ -1,6 +1,6 @@
 # Event catalog (human mirror)
 
-**Catalog version:** `0.7.0`
+**Catalog version:** `0.8.0`
 **Machine SoT:** [`events.yaml`](./events.yaml) — typed codegen reads YAML only.
 **Repo:** `Ana-M-APP/anam-telemetry-docs` (authoritative). Consumer package: `@anam/telemetry`.
 
@@ -26,6 +26,25 @@ A preview is a successfully loaded v2 calendar on an existing Account whose coho
 Account-scoped events accept the country recorded on the Account (`account_country`) and the hosting region selected by the service router (`routing_region`). Either value can be omitted when unknown. For example, a Portuguese Account could route to `eu`. The older calendar-opened property `service_region` is accepted for compatibility. It represents the Account country. IP-based geography describes the visitor.
 
 Mixpanel Groups store `anam_account_country` and `anam_routing_region`. Mixpanel People and GA4 user properties mirror the active Account. The person-level boolean `anam_2_0_user` is set to true only after a confirmed production service connection. Creating an Account, previewing Calendar, adopting Calendar, or using staging is insufficient to set the marker.
+
+## Calendar usage (0.8.0)
+
+Requested by the catalog owner on 2026-11-29 and live from the first delivery. Mixpanel only: these describe product use, not acquisition. Server events are emitted once per accepted command of the application backend; a retried command keeps the same insert id. No booking, patient or session identifiers, titles, times or free text.
+
+| Event | Owner | Allowed properties |
+| --- | --- | --- |
+| `anam_calendar_booking_created` | Server | `account_id`, `event_kind` (session, event), `recurring` (boolean), `account_country`, `routing_region` |
+| `anam_calendar_booking_rescheduled` | Server | `account_id`, `event_kind`, `scope` (this, this_and_following, all), `account_country`, `routing_region` |
+| `anam_calendar_booking_cancelled` | Server | `account_id`, `event_kind`, `scope` (occurrence, booking), `account_country`, `routing_region` |
+| `anam_calendar_request_decided` | Server | `account_id`, `decision` (approved, declined), `account_country`, `routing_region` |
+| `anam_calendar_settings_updated` | Server | `account_id`, `setting` (host_profile, weekly_schedule, session_rules, branding, tenant_defaults, notification_policy, notification_preferences, inheritance, queue_policy, sharing, connected_calendars, timezone, reset_defaults), `account_country`, `routing_region` |
+| `anam_calendar_public_link_changed` | Server | `account_id`, `visibility` (public, private), `account_country`, `routing_region` |
+| `anam_calendar_connection_changed` | Server | `account_id`, `action` (connect_started, reconnect_started, disconnected), `account_country`, `routing_region` |
+| `anam_calendar_availability_block_changed` | Server | `account_id`, `action` (created, removed), `account_country`, `routing_region` |
+| `anam_calendar_view_changed` | Browser | `account_id`, `view` (month, week, day, list) |
+| `anam_calendar_booking_link_copied` | Browser | `account_id`, `link_type` (public, patient), `surface` (toolbar, settings, patient) |
+
+`anam_calendar_booking_created` counts a booking accepted by the native Calendar. It is separate from `anam_session_created`, which the legacy session flow emits. A request that expires without an answer is decided by the Calendar service and has no event here. A provider connection completes in an unauthenticated OAuth callback, so only its start and its removal are attributed. A changed view counts a choice made in the toolbar, not the view restored on load.
 
 ## Customer + sessions (`0.4.0`)
 

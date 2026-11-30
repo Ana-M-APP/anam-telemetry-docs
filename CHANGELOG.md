@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0 — Calendar usage
+
+- Add ten Calendar usage events, live from first delivery and sent to Mixpanel only: bookings created, rescheduled and cancelled, request decisions, settings saved, public page visibility, provider connections, blocked time, view changes and copied booking links. Bounded labels only.
+
 ## Unreleased — Requested events ship live
 
 - Change the release policy. An event Christian asks to implement is `live` from its first delivery: real destination in the YAML, checklist row and instrumentation ship together. Legacy, HOLD, pageview, stub and unrequested events stay `in review` with `destinations: none` until he selects them. No event, property or destination changed; catalog version stays `0.7.0`.
