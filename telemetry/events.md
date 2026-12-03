@@ -1,6 +1,6 @@
 # Event catalog (human mirror)
 
-**Catalog version:** `0.8.0`
+**Catalog version:** `0.9.0`
 **Machine SoT:** [`events.yaml`](./events.yaml) — typed codegen reads YAML only.
 **Repo:** `Ana-M-APP/anam-telemetry-docs` (authoritative). Consumer package: `@anam/telemetry`.
 
@@ -254,3 +254,37 @@ Mixpanel and GA4, except `anam_calendar_setup_failed` (`ops_only`). `anam_calend
 | `anam_calendar_migration_window_completed` | be    | A work window (`next`, `future`, `history`) was fully verified (`duration_bucket`)               |
 | `anam_calendar_migration_status_opened`    | fe    | Migration status opened (`entry_point`, `migration_stage`)                                       |
 | `anam_calendar_migration_retry_clicked`    | fe    | Retry or continue requested (`migration_stage`) — intent                                         |
+
+## App navigation links (catalog 0.8.1)
+
+Mixpanel and GA4 (`ga4_name: top_nav_link_clicked`). Liberated on 2026-12-02 in the monorepo catalog and reconciled here. Carries only the app route the link opens. The name predates the `anam_*` rule in `naming.md` and is kept as emitted; a rename needs an alias.
+
+| Event                  | Where | Fact                                                                                                              |
+| ---------------------- | ----- | ----------------------------------------------------------------------------------------------------------------- |
+| `top_nav_link_clicked` | fe    | A navigation link in the header, the mobile menu or the user menu was clicked (`destination`: app route) — intent |
+
+## Welcome onboarding sandbox (catalog 0.9.0)
+
+Requested by Christian on 2026-12-03 and live from the first delivery in Mixpanel and GA4. GA4 receives the shorter `anam_welcome_*` names (for example `anam_welcome_step_viewed`). Every event also carries `account_id` and `flow_version` (`onboarding_welcome_v1`). Bounded labels only: never audio, transcript, excerpt, names or free text; durations and latencies travel as buckets.
+
+GA4 also receives the UI-intent events here (steps viewed, generate clicked, record again, record viewed) because Christian asked for both destinations; this is a deliberate exception to "no UI clicks in GA4" in `destinations.md`. Mixpanel stays the source for onboarding KPIs, so never add the two counts. To report on the welcome parameters in GA4, register them as event-scoped custom dimensions in each property: `step`, `step_index`, `next_action`, `result`, `reason`, `ended_by`, `duration_bucket`, `outcome`, `latency_bucket`, `remaining`, `error`, `skip_stage`, `excerpt_kind`, `flow_version`.
+
+The web app tracker accepts at most five underscore-separated segments and rejects the segment `test`, so the voice step events use `voice_*` (not `voice_test_*`) and `generate_clicked`.
+
+| Event                                      | Where | Fact                                                                                                                                                                  |
+| ------------------------------------------ | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `anam_onboarding_welcome_step_viewed`      | fe    | A step was shown for the first time in this visit (`step`: about, agendaTour, preSession, voiceTest, record, enjoy; `step_index` 0–5)                                 |
+| `anam_onboarding_welcome_completed`        | fe    | The person finished on the last step (`next_action`: agenda, support)                                                                                                 |
+| `anam_onboarding_welcome_dismissed`        | fe    | The welcome was closed or skipped before the end (`step`)                                                                                                             |
+| `anam_onboarding_welcome_mic_checked`      | fe    | Once per visit to the voice step, when the microphone first settles (`result`: granted, denied, blocked, no_device, busy, unsupported)                                |
+| `anam_onboarding_welcome_voice_disabled`   | fe    | Once per visit, the step disabled the test because the browser cannot run it (`reason`: insecure_context, no_microphone_api, no_recorder, no_format, recorder_failed) |
+| `anam_onboarding_welcome_voice_recorded`   | fe    | A take ended in review (`ended_by`: manual, time_limit; `duration_bucket`: 0_10s, 10_20s, 20_30s)                                                                     |
+| `anam_onboarding_welcome_voice_rerecorded` | fe    | "Record again" was chosen                                                                                                                                             |
+| `anam_onboarding_welcome_generate_clicked` | fe    | "Generate record" was clicked (`duration_bucket`) — intent                                                                                                            |
+| `anam_onboarding_welcome_voice_processed`  | fe    | The server answered (`outcome`: excerpt, silence; `latency_bucket`: 0_5s, 5_10s, 10_20s, 20_40s, 40s_plus; `remaining` 0–3 when the server sent it)                   |
+| `anam_onboarding_welcome_voice_failed`     | fe    | Nothing came back (`error`: limit, unavailable, server, timeout, network, too_large, too_long, invalid, other; `latency_bucket`; `remaining` when known)              |
+| `anam_onboarding_welcome_voice_cancelled`  | fe    | The step closed while the example was being prepared (`latency_bucket`)                                                                                               |
+| `anam_onboarding_welcome_voice_skipped`    | fe    | "Skip the test" in the footer (`skip_stage`: before_recording, while_recording, after_recording, mic_unavailable)                                                     |
+| `anam_onboarding_welcome_record_viewed`    | fe    | Every arrival at the record step (`excerpt_kind`: generated, silent, no_test)                                                                                         |
+
+Each "Generate record" ends in exactly one of `anam_onboarding_welcome_voice_processed`, `anam_onboarding_welcome_voice_failed` or `anam_onboarding_welcome_voice_cancelled`. `skip_stage` and `excerpt_kind` avoid the reserved names `stage` (bounded to signup failure stages by the allowlist) and `source` (adapter envelope).
