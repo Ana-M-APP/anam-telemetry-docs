@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.9.0 — Welcome onboarding sandbox
+
+- Add thirteen welcome onboarding sandbox events requested by Christian on 2026-12-03, live from first delivery in Mixpanel and GA4 (GA4 names `anam_welcome_*`): steps viewed, completion and dismissal, microphone check, voice test disabled, takes recorded and re-recorded, generate clicked, the processed / failed / cancelled outcome of each generate, test skipped and record viewed. Names stay within the web tracker's five segments without `test` (`voice_*`, `generate_clicked`). Bounded labels only: never audio, transcript, excerpt, names or free text.
+
+## 0.8.1 — App navigation links
+
+- Reconcile the monorepo catalog: add `top_nav_link_clicked` (header, mobile menu and user menu links, `both`, `ga4_name: top_nav_link_clicked`, prop `destination`). It was liberated on 2026-12-02 and already emitted by `@anam/telemetry` but missing from this catalog.
+
+## 0.8.0 — Calendar usage
+
+- Add ten Calendar usage events, live from first delivery and sent to Mixpanel only: bookings created, rescheduled and cancelled, request decisions, settings saved, public page visibility, provider connections, blocked time, view changes and copied booking links. Bounded labels only.
+
+## Unreleased — Requested events ship live
+
+- Change the release policy. An event Christian asks to implement is `live` from its first delivery: real destination in the YAML, checklist row and instrumentation ship together. Legacy, HOLD, pageview, stub and unrequested events stay `in review` with `destinations: none` until he selects them. No event, property or destination changed; catalog version stays `0.7.0`.
+
 ## 0.7.0 — Calendar welcome and migration
 
 - Add calendar welcome, setup and migration-window events with bounded labels. Six reach Mixpanel and GA4; setup failures stay `ops_only`. Committed start and completion stay in `anam_calendar_adoption_changed`.

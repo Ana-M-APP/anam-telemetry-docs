@@ -3,7 +3,9 @@
 **SoT:** este arquivo em `Ana-M-APP/anam-telemetry-docs`. Edite **Edit** + **Comment**.
 Índice: [`README.md`](./README.md).
 
-Status `live` = **liberado por Christian** para Mixpanel/GA (develop pós [#730](https://github.com/Ana-M-APP/anam-monorepo/pull/730)/[#735](https://github.com/Ana-M-APP/anam-monorepo/pull/735)/[#737](https://github.com/Ana-M-APP/anam-monorepo/pull/737); catálogo `0.4.1` em [#742](https://github.com/Ana-M-APP/anam-monorepo/pull/742)). Status `in review` = **suspenso** de Mixpanel/GA (`destinations: none`) até liberação explícita — HOLD / matriz pendente / pageviews / stubs.
+Status `live` = **liberado por Christian** para Mixpanel/GA (develop pós [#730](https://github.com/Ana-M-APP/anam-monorepo/pull/730)/[#735](https://github.com/Ana-M-APP/anam-monorepo/pull/735)/[#737](https://github.com/Ana-M-APP/anam-monorepo/pull/737); catálogo `0.4.1` em [#742](https://github.com/Ana-M-APP/anam-monorepo/pull/742)). Status `in review` = **suspenso** de Mixpanel/GA (`destinations: none`) até liberação explícita — legado / HOLD / matriz pendente / pageviews / stubs.
+
+Evento que Christian pede para implementar entra direto como `live` (Comment: `Requested AAAA-MM-DD`) e sobe na mesma entrega. A marcação manual vale só para legado e para eventos que ninguém pediu.
 
 Só **eventos** neste arquivo. Identidade / People / Intercom / Sentry → [`identity.md`](./identity.md). Naming → [`naming.md`](./naming.md). Destinos → [`destinations.md`](./destinations.md). Roadmap → [`roadmap.md`](./roadmap.md). Machine SoT → [`events.yaml`](./events.yaml) · espelho [`events.md`](./events.md).
 
@@ -90,6 +92,51 @@ Só **eventos** neste arquivo. Identidade / People / Intercom / Sentry → [`ide
 | `anam_calendar_migration_status_opened` | Mixpanel + GA4 | Status opened from the toast or the sidebar. Liberated 2026-11-24. | live |
 | `anam_calendar_migration_retry_clicked` | Mixpanel + GA4 | Intent to retry, not success. Liberated 2026-11-24. | live |
 | `anam_calendar_setup_failed` | ops_only | Catalog 0.7.0; never Mixpanel or GA4. | ops |
+
+### Calendar usage (0.8.0)
+
+Requested 2026-11-29. Mixpanel only.
+
+| Event | Destination | Decision | Status |
+| --- | --- | --- | --- |
+| `anam_calendar_booking_created` | Mixpanel | Server, once per accepted command. Session or personal event; recurring or not. Requested 2026-11-29. | live |
+| `anam_calendar_booking_rescheduled` | Mixpanel | Server. Scope of the move. Requested 2026-11-29. | live |
+| `anam_calendar_booking_cancelled` | Mixpanel | Server. One occurrence or the whole booking. Requested 2026-11-29. | live |
+| `anam_calendar_request_decided` | Mixpanel | Server. Approved or declined by the professional; automatic expiry is not counted. Requested 2026-11-29. | live |
+| `anam_calendar_settings_updated` | Mixpanel | Server. Which settings area was saved. Requested 2026-11-29. | live |
+| `anam_calendar_public_link_changed` | Mixpanel | Server. Public page turned on or off. Requested 2026-11-29. | live |
+| `anam_calendar_connection_changed` | Mixpanel | Server. Provider connection started, restarted or removed. Requested 2026-11-29. | live |
+| `anam_calendar_availability_block_changed` | Mixpanel | Server. Blocked time created or removed. Requested 2026-11-29. | live |
+| `anam_calendar_view_changed` | Mixpanel | Browser. View chosen in the toolbar. Requested 2026-11-29. | live |
+| `anam_calendar_booking_link_copied` | Mixpanel | Browser. Public or patient link copied. Requested 2026-11-29. | live |
+
+### App navigation (0.8.1)
+
+Reconciled from the monorepo catalog 0.8.1. Mixpanel and GA4.
+
+| Event | Destination | Decision | Status |
+| --- | --- | --- | --- |
+| `top_nav_link_clicked` | Mixpanel + GA4 | Browser. Header, mobile menu or user menu link clicked, with the app route. Liberated 2026-12-02. | live |
+
+### Welcome onboarding sandbox (0.9.0)
+
+Requested 2026-12-03. Mixpanel and GA4 (GA4 names `anam_welcome_*`). Christian asked for GA4 on the UI-intent events too; Mixpanel stays the KPI source (no double count).
+
+| Event | Destination | Decision | Status |
+| --- | --- | --- | --- |
+| `anam_onboarding_welcome_step_viewed` | Mixpanel + GA4 | Browser. First view of each step in a visit. Requested 2026-12-03. | live |
+| `anam_onboarding_welcome_completed` | Mixpanel + GA4 | Browser. Finished on the last step; next action agenda or support. Requested 2026-12-03. | live |
+| `anam_onboarding_welcome_dismissed` | Mixpanel + GA4 | Browser. Closed or skipped before the end, with the step. Requested 2026-12-03. | live |
+| `anam_onboarding_welcome_mic_checked` | Mixpanel + GA4 | Browser. Microphone outcome, once per visit to the voice step. Requested 2026-12-03. | live |
+| `anam_onboarding_welcome_voice_disabled` | Mixpanel + GA4 | Browser. Browser cannot run the voice test, once per visit. Requested 2026-12-03. | live |
+| `anam_onboarding_welcome_voice_recorded` | Mixpanel + GA4 | Browser. A take ended in review; manual or time limit, duration bucket. Requested 2026-12-03. | live |
+| `anam_onboarding_welcome_voice_rerecorded` | Mixpanel + GA4 | Browser. "Record again". Requested 2026-12-03. | live |
+| `anam_onboarding_welcome_generate_clicked` | Mixpanel + GA4 | Browser. Intent to generate the record, not success. Requested 2026-12-03. | live |
+| `anam_onboarding_welcome_voice_processed` | Mixpanel + GA4 | Browser. The server answered: excerpt or silence, latency bucket. Requested 2026-12-03. | live |
+| `anam_onboarding_welcome_voice_failed` | Mixpanel + GA4 | Browser. Nothing came back: bounded error, latency bucket. Requested 2026-12-03. | live |
+| `anam_onboarding_welcome_voice_cancelled` | Mixpanel + GA4 | Browser. Step closed while the example was being prepared. Requested 2026-12-03. | live |
+| `anam_onboarding_welcome_voice_skipped` | Mixpanel + GA4 | Browser. "Skip the test", with the stage it was skipped at. Requested 2026-12-03. | live |
+| `anam_onboarding_welcome_record_viewed` | Mixpanel + GA4 | Browser. Every arrival at the record step, with the excerpt kind. Requested 2026-12-03. | live |
 
 ## 5. Backlog / not live
 
