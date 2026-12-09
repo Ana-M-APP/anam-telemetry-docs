@@ -171,6 +171,38 @@ Requested 2026-12-09. Mixpanel and GA4. Signup to first real session, step by st
 | `anam_settings_updated` | Mixpanel + GA4 | Browser. A setting saved; replaces ~30 dropped `profile_*` / `account_*` / `reminder_*` signals. Requested 2026-12-09. | live |
 | `anam_onboarding_welcome_testimonial_clicked` | Mixpanel + GA4 | Browser. Testimonial control on the welcome (previous, next, pause, play). Requested 2026-12-09. | live |
 
+### First use and payment: the steps without an event (0.11.0)
+
+Requested 2026-12-09. Mixpanel and GA4. Completes 0.10.0 with where a new account gets stuck and the whole path to the payment, with the same funnel context. `anam_calendar_booking_action_clicked` gains `surface`; `anam_session_listening_failed` gains `reason`.
+
+| Event | Destination | Decision | Status |
+| --- | --- | --- | --- |
+| `anam_calendar_preparation_viewed` | Mixpanel + GA4 | Browser. A new account sees its agenda being prepared. Requested 2026-12-09. | live |
+| `anam_calendar_preparation_stalled` | Mixpanel + GA4 | Browser. The preparation passed its time limit and the page repeats it by itself (`wait`: preparing, opening). Requested 2026-12-09. | live |
+| `anam_calendar_preparation_completed` | Mixpanel + GA4 | Browser. The agenda opened after being prepared (`duration_bucket`: 0_5s, 5_10s, 10_20s, 20_40s, 40s_plus; `recovered`: it had stalled). Viewed without completed = the person left before the agenda opened. Requested 2026-12-09. | live |
+| `anam_customer_form_failed` | Mixpanel + GA4 | Browser. The patient form did not save (`entry_point`; `reason`: missing_fields, server). Requested 2026-12-09. | live |
+| `anam_session_form_failed` | Mixpanel + GA4 | Browser. The new-session form did not save (`entry_point`; `reason`: missing_fields, conflict, unavailable, recovery_required). Requested 2026-12-09. | live |
+| `anam_session_listening_blocked` | Mixpanel + GA4 | Browser. A listening mode was chosen but the capture could not be set up (`mode`; `reason`: plan, browser, tab_audio_missing, permission, other). Requested 2026-12-09. | live |
+| `anam_session_recording_interrupted` | Mixpanel + GA4 | Browser. A running capture ended without the normal finish (`reason`: cancelled, max_duration, source_lost, upload_failed, other). Requested 2026-12-09. | live |
+| `anam_session_notes_saved` | Mixpanel + GA4 | Browser. Session notes saved by hand. Replaces the dropped legacy `session_notes_saved`. Requested 2026-12-09. | live |
+| `anam_session_note_processed` | Mixpanel + GA4 | Browser. A note recorded or photographed was turned into text (`media`: audio, image; `outcome`: text, no_text, failed). Requested 2026-12-09. | live |
+| `anam_clinical_record_copied` | Mixpanel + GA4 | Browser. The session record copied. Replaces the dropped legacy `session_report_copied`. Requested 2026-12-09. | live |
+| `anam_subscription_plans_viewed` | Mixpanel + GA4 | Browser. The plans shown (`surface`: settings, blocked, inactive, change_plan; `offers_state`: ready, empty, failed). Empty or failed = the person cannot subscribe. Requested 2026-12-09. | live |
+| `anam_subscription_interval_selected` | Mixpanel + GA4 | Browser. A billing period chosen (`surface`; `billing_interval`: monthly, biannual, annual). Requested 2026-12-09. | live |
+| `anam_subscription_promotion_checked` | Mixpanel + GA4 | Browser. A coupon applied (`outcome`: applied, unavailable, offer_changed, failed). The code is never sent. Requested 2026-12-09. | live |
+| `anam_subscription_checkout_clicked` | Mixpanel + GA4 | Browser. "Subscribe" pressed (`surface`: settings, blocked, inactive, past_due, change_plan, summary, paid_feature, other; `plan`: basic, pro, max; `billing_interval`). Requested 2026-12-09. | live |
+| `anam_subscription_checkout_opened` | Mixpanel + GA4 | Browser. The payment form is on screen (`checkout_kind`: embedded) or the person was sent to Stripe (stripe_page). Requested 2026-12-09. | live |
+| `anam_subscription_checkout_completed` | Mixpanel + GA4 | Browser. The payment form was finished (`checkout_kind`: embedded) or the plan changed with no form (in_place). A boleto is finished before it is paid: the payment fact stays `anam_billing_invoice_paid`. Requested 2026-12-09. | live |
+| `anam_subscription_checkout_abandoned` | Mixpanel + GA4 | Browser. Left the embedded payment form for another page of the app without finishing. A closed tab sends nothing: measure the drop from opened to completed. Requested 2026-12-09. | live |
+| `anam_subscription_checkout_failed` | Mixpanel + GA4 | Browser. The payment could not start (`failure_point`: request, form; `reason`: offer_changed, already_current, needs_attention, promotion_unavailable, promotion_changed, unavailable). Requested 2026-12-09. | live |
+| `anam_subscription_support_clicked` | Mixpanel + GA4 | Browser. Asked for help with the subscription (`surface`: settings, checkout, past_due, inactive, renewal_banner, cancel). Requested 2026-12-09. | live |
+| `anam_subscription_manage_clicked` | Mixpanel + GA4 | Browser. Sent to Stripe to manage the subscription (`action`: payment_method_update, subscription_cancel, portal_home, boleto_open_invoice). Requested 2026-12-09. | live |
+| `anam_subscription_block_viewed` | Mixpanel + GA4 | Browser. The app was blocked or interrupted by the subscription (`block_kind`: canceled, past_due, inactive). Requested 2026-12-09. | live |
+| `anam_subscription_block_action_clicked` | Mixpanel + GA4 | Browser. What the person did there (`action`: subscribe, plan_confirmed, view_alternatives, select_read_only, confirm_read_only, already_paid, leave). Requested 2026-12-09. | live |
+| `anam_subscription_reconcile_completed` | Mixpanel + GA4 | Browser. The check for a payment already made ended (`trigger`: auto, manual; `outcome`: updated, no_change, not_found, failed). Requested 2026-12-09. | live |
+| `anam_subscription_gate_clicked` | Mixpanel + GA4 | Browser. Tried something the plan does not include (`gate`: action, dialog; `capability`: the product capability id, or reminders). Requested 2026-12-09. | live |
+| `anam_app_error_viewed` | Mixpanel + GA4 | Browser. The "something went wrong" screen replaced the app (`page`: as in `anam_page_viewed`). Requested 2026-12-09. | live |
+
 ## 5. Backlog / not live
 
 HOLD wave-1 (ainda emitidos com nome inventário antigo), pageviews, stubs de catálogo / matriz pendente.
