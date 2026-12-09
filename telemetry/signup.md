@@ -24,6 +24,21 @@ Measure unique anonymous visitors and conversion by step, then elapsed progressi
 
 Customer.io lead capture belongs to the website backend and remains separate from analytics consent. It runs only after the optional email marketing choice, enriches unverified contact details during the flow and stops at signup submission. The API stores the versioned channel choices privately. Account creation is not projected directly from the monorepo to Customer.io; the authenticated identity reaches it through the existing Intercom integration. Provider ingestion must be verified per environment before claiming delivery.
 
+## Signup answers on the funnel and identity link — 0.9.1
+
+Approved by Christian on 2026-12-09, superseding the 0.6.1 rule that funnel events carry no profile answers. The goal is to explain why visitors leave the website signup before finishing and to segment recovery by profession and volume.
+
+- Once answered, `anam_signup_step_viewed`, `anam_signup_step_completed`, `anam_signup_submitted` and website `anam_signup_failed` carry the answers given so far:
+  - `profession`: `psychologist`, `psychoanalyst`, `psychotherapist`, `psychiatrist`, `sexologist`, `therapist`, `neuropsychologist`, `psychopedagogy`, `neuropsychopedagogy`, `other`.
+  - `sessions_per_month`: the declared range `0`, `<20`, `20-40`, `40-60`, `60-90`, `90-120`, `120-150`, `>150`.
+  - `session_value`: the submitted major-unit amount (number, 0 < value ≤ 100000), or `session_value_range`: `under_100` or `undisclosed` when no exact amount was given.
+  - `session_currency`: `BRL`, `EUR`, `GBP`, `USD`.
+- Funnel events never carry name, e-mail, phone, password, consent choices or free text.
+- Owner decision 2026-12-09 (revisit later): with analytics consent, the website also sets the anonymous visitor's People profile (`$device:` distinct id) with `$email`, `anam_signup_channel`, `anam_member_profession`, `anam_member_sessions_per_month`, `anam_member_session_value`, `anam_member_session_currency`, `anam_signup_session_value_range` and `anam_signup_last_step`, so visitors who stop can be found and segmented. Name and phone stay out of Mixpanel.
+- The website's consented Customer.io lead also receives `anam_signup_profession`, `anam_signup_sessions_per_month`, `anam_signup_session_value`, `anam_signup_session_value_range`, `anam_signup_session_currency` and `anam_signup_last_step`.
+- Identity link: the website sends its Mixpanel anonymous device id with the signup request (`analytics.mixpanel_device_id`, only with analytics consent). The server adds it as `$device_id` on `anam_signed_up` and `anam_account_created`, so Mixpanel merges the anonymous funnel into the Ana M UID.
+- At account creation the server also sets the People profile (`anam_account_id`, `anam_signup_channel`, `anam_member_*`), so the profile no longer waits for the first browser session in the app.
+
 ## Website pricing intent
 
 The pricing CTA sends the existing GA4 `sign_up_click`. That event and the existing Mixpanel website funnel events and server `anam_account_created` may carry `intended_plan_key` and `intended_billing_cycle` as a pair. The current key is `anam-complete`. The billing cycle is a number of months, one of `1`, `6` or `12`. Generic signup omits both. These values do not represent a subscription selection, payment, trial entitlement, or confirmed conversion.

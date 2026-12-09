@@ -87,7 +87,7 @@ Requested by the catalog owner on 2026-11-29 and live from the first delivery. M
 | `anam_password_reset_email_sent` | Mixpanel | (none) |
 | `anam_password_reset_completed` | Mixpanel | (none) |
 | `anam_signed_up` | both (BE SoT) | `source`, `origin`, `signup_channel`; GA4 native `sign_up` |
-| `anam_signup_failed` | Mixpanel | `source`, `origin`, `error_code`, `error_message`, `signup_channel`, `stage` |
+| `anam_signup_failed` | Mixpanel | `source`, `origin`, `error_code`, `error_message`, `signup_channel`, `stage`; website adds the signup answers given so far (see below) |
 | `anam_billing_invoice_paid` | both | `amount`, `currency`, `account_id`, `stripe_customer_id`, `source`; GA4 `purchase` |
 | `anam_billing_invoice_payment_failed` | both | same billing props; no `plan` / `plan_id` |
 | `anam_subscription_trial_started` | both | `operation`, `account_id`, `user_id`, `stripe_customer_id`, `source`, `reason` |
@@ -232,6 +232,8 @@ Approved by Christian on 2026-11-04. All three events are frontend-only and rele
 | `anam_signup_submitted` | The visitor explicitly submitted the account request, `intended_plan_key?`, `intended_billing_cycle?` |
 
 Committed account success remains server-owned. Abandonment is inferred from incomplete sequences, never asserted by page unload. See [signup](signup.md).
+
+**Signup answers on funnel events (approved by Christian on 2026-12-09).** Once the visitor has answered, every later `anam_signup_step_viewed`, `anam_signup_step_completed`, `anam_signup_submitted` and website `anam_signup_failed` carries the answers given so far: `profession`, `sessions_per_month`, `session_value` or `session_value_range`, and `session_currency`. Values are bounded (see [signup](signup.md)); contact details, passwords and free text remain excluded. This replaces the 2026-11-04 rule that these events carry no profile answers, so drop-off can be segmented by profession and volume.
 
 ## Public calendar portal error boundary (catalog 0.7.0)
 
