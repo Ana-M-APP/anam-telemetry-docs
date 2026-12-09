@@ -327,3 +327,39 @@ Every event carries the **funnel context** `account_id`, `subscription_status` (
 | `anam_onboarding_welcome_testimonial_clicked` | fe | A testimonial control on the welcome's first step (`control`: previous, next, pause, play; `flow_version`). GA4 `anam_welcome_testimonial_clicked`. |
 
 Welcome additions: `anam_onboarding_welcome_step_viewed`, `_completed` and `_dismissed` also carry `subscription_status` and `account_age_bucket`; `_dismissed` carries `method` (skip: "Skip introduction"; close: close button, Escape or a click outside).
+
+## First use and payment: the steps without an event (catalog 0.11.0)
+
+Requested by Christian on 2026-12-09: live in Mixpanel and GA4. Completes 0.10.0 with where a new account can get stuck (agenda being prepared, refused forms, listening that does not start or is cut) and with the whole path to the payment. Same funnel context and the same limits: no names, ids, coupon codes, prices, addresses or free text.
+
+| Event | Where | Meaning (extra props) |
+| --- | --- | --- |
+| `anam_calendar_preparation_viewed` | fe | A new account sees its agenda being prepared. |
+| `anam_calendar_preparation_stalled` | fe | The preparation passed its time limit and the page repeats it by itself (`wait`: preparing, opening). |
+| `anam_calendar_preparation_completed` | fe | The agenda opened after being prepared (`duration_bucket`: 0_5s, 5_10s, 10_20s, 20_40s, 40s_plus; `recovered`: it had stalled). Viewed without completed = the person left before the agenda opened. |
+| `anam_customer_form_failed` | fe | The patient form did not save (`entry_point`; `reason`: missing_fields, server). |
+| `anam_session_form_failed` | fe | The new-session form did not save (`entry_point`; `reason`: missing_fields, conflict, unavailable, recovery_required). |
+| `anam_session_listening_blocked` | fe | A listening mode was chosen but the capture could not be set up (`mode`; `reason`: plan, browser, tab_audio_missing, permission, other). |
+| `anam_session_recording_interrupted` | fe | A running capture ended without the normal finish (`reason`: cancelled, max_duration, source_lost, upload_failed, other). |
+| `anam_session_notes_saved` | fe | Session notes saved by hand. Replaces the dropped legacy `session_notes_saved`. |
+| `anam_session_note_processed` | fe | A note recorded or photographed was turned into text (`media`: audio, image; `outcome`: text, no_text, failed). |
+| `anam_clinical_record_copied` | fe | The session record copied. Replaces the dropped legacy `session_report_copied`. |
+| `anam_subscription_plans_viewed` | fe | The plans shown (`surface`: settings, blocked, inactive, change_plan; `offers_state`: ready, empty, failed). Empty or failed = the person cannot subscribe. |
+| `anam_subscription_interval_selected` | fe | A billing period chosen (`surface`; `billing_interval`: monthly, biannual, annual). |
+| `anam_subscription_promotion_checked` | fe | A coupon applied (`outcome`: applied, unavailable, offer_changed, failed). The code is never sent. |
+| `anam_subscription_checkout_clicked` | fe | "Subscribe" pressed (`surface`: settings, blocked, inactive, past_due, change_plan, summary, paid_feature, other; `plan`: basic, pro, max; `billing_interval`). |
+| `anam_subscription_checkout_opened` | fe | The payment form is on screen (`checkout_kind`: embedded) or the person was sent to Stripe (stripe_page). |
+| `anam_subscription_checkout_completed` | fe | The payment form was finished (`checkout_kind`: embedded) or the plan changed with no form (in_place). A boleto is finished before it is paid: the payment fact stays `anam_billing_invoice_paid`. |
+| `anam_subscription_checkout_abandoned` | fe | Left the embedded payment form for another page of the app without finishing. A closed tab sends nothing: measure the drop from opened to completed. |
+| `anam_subscription_checkout_failed` | fe | The payment could not start (`failure_point`: request, form; `reason`: offer_changed, already_current, needs_attention, promotion_unavailable, promotion_changed, unavailable). |
+| `anam_subscription_support_clicked` | fe | Asked for help with the subscription (`surface`: settings, checkout, past_due, inactive, renewal_banner, cancel). |
+| `anam_subscription_manage_clicked` | fe | Sent to Stripe to manage the subscription (`action`: payment_method_update, subscription_cancel, portal_home, boleto_open_invoice). |
+| `anam_subscription_block_viewed` | fe | The app was blocked or interrupted by the subscription (`block_kind`: canceled, past_due, inactive). |
+| `anam_subscription_block_action_clicked` | fe | What the person did there (`action`: subscribe, plan_confirmed, view_alternatives, select_read_only, confirm_read_only, already_paid, leave). |
+| `anam_subscription_reconcile_completed` | fe | The check for a payment already made ended (`trigger`: auto, manual; `outcome`: updated, no_change, not_found, failed). |
+| `anam_subscription_gate_clicked` | fe | Tried something the plan does not include (`gate`: action, dialog; `capability`: the product capability id, or reminders). |
+| `anam_app_error_viewed` | fe | The "something went wrong" screen replaced the app (`page`: as in `anam_page_viewed`). |
+
+Changed events: `anam_calendar_booking_action_clicked` gains `surface` (details, edit, occurrence, managed, sessions_list); `anam_session_listening_failed` gains `reason` (permission, no_microphone, other); the listening `mode` gains `native_capture` (the new transcription service); `banner_kind` gains `renewal_overdue` and `read_only`.
+
+Payment funnel: `anam_subscription_plans_viewed` → `anam_subscription_checkout_clicked` → `anam_subscription_checkout_opened` → `anam_subscription_checkout_completed` → `anam_subscription_paid_started` (server).

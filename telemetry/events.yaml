@@ -4,7 +4,7 @@
 # Consumers: @anam/telemetry (monorepo packages/telemetry) generates typed TS from this YAML.
 
 catalog:
-  version: "0.10.0"
+  version: "0.11.0"
   schema_version: 1
   notes: |
     SoT for Ana M product analytics. Consumed by @anam/telemetry (codegen). ONLY checklist `live` events may fan out to Mixpanel or GA4. An event Christian asks to implement is live from its first delivery (real destination + checklist row + instrumentation together). Legacy and unrequested catalog rows use destinations: none (suspended) until Christian explicitly liberates them — including HOLD deletion/assistants/prefs, pageviews, and Stripe subscription lifecycle stubs (`stripe_subscription_*`). Wave-1 rename: product events use anam_* English snake_case with market participle/state. Event props may omit anam_ prefix (account_id, amount, reason, …) because the event name already namespaces. Identity People / Group / user_properties allowlist lives under `identity:` — shared active-account + membership + subscription commercial attrs (`anam_account_id`, `anam_signup_origin`, `anam_member_*`, `anam_billing_*`, `anam_plan_*`, `anam_subscription_status`) across Mixpanel and GA4. Intercom Company may mirror commercial attrs (optional REST); Intercom People does not carry plan/status. Catalog 0.4.4: subscription funnel product events (`anam_subscription_trial_*`, `anam_subscription_paid_*`) + subscription identity attrs; generic `stripe_subscription_*` stay HOLD. Catalog 0.4.3: live Mixpanel/GA events declare per-event `props` allowlists; adapters strip anything else before track (envelope + Group key remain adapter-owned). Catalog 0.4.2: Mixpanel HTTP attaches Group key anam_account_id from the operation account; Intercom JWT nests company.company_id (= Account ID) separately from People attr anam_account_id. Stripe Marketplace only configures Mixpanel projects — product billing events are emitted by anam-telemetry, NOT the marketplace app. Dedupe by Stripe event id (+ funnel suffix). Empty/undefined values must be omitted at emit.
@@ -951,6 +951,7 @@ events:
       - subscription_status
       - account_age_bucket
       - action
+      - surface
   anam_session_page_viewed:
     destinations: both
     ga4_name: anam_session_page_viewed
@@ -1051,6 +1052,7 @@ events:
       - subscription_status
       - account_age_bucket
       - mode
+      - reason
   anam_clinical_record_generate_clicked:
     destinations: both
     ga4_name: anam_record_generate_clicked
@@ -1100,6 +1102,250 @@ events:
       - account_age_bucket
       - control
       - flow_version
+  # First use and payment, the steps without an event (0.11.0). Requested by Christian on 2026-12-09.
+  # Agenda preparation, refused forms, blocked or interrupted listening, notes, plans, checkout, blocks.
+  # Same rules as 0.10.0: bounded labels, funnel context, no coupon code, price, address or id.
+  anam_calendar_preparation_viewed:
+    destinations: both
+    ga4_name: anam_calendar_preparation_viewed
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+  anam_calendar_preparation_stalled:
+    destinations: both
+    ga4_name: anam_calendar_preparation_stalled
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - wait
+  anam_calendar_preparation_completed:
+    destinations: both
+    ga4_name: anam_calendar_preparation_completed
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - duration_bucket
+      - recovered
+  anam_customer_form_failed:
+    destinations: both
+    ga4_name: anam_customer_form_failed
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - entry_point
+      - reason
+  anam_session_form_failed:
+    destinations: both
+    ga4_name: anam_session_form_failed
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - entry_point
+      - reason
+  anam_session_listening_blocked:
+    destinations: both
+    ga4_name: anam_session_listening_blocked
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - mode
+      - reason
+  anam_session_recording_interrupted:
+    destinations: both
+    ga4_name: anam_session_recording_interrupted
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - reason
+  anam_session_notes_saved:
+    destinations: both
+    ga4_name: anam_session_notes_saved
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+  anam_session_note_processed:
+    destinations: both
+    ga4_name: anam_session_note_processed
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - media
+      - outcome
+  anam_clinical_record_copied:
+    destinations: both
+    ga4_name: anam_clinical_record_copied
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+  anam_subscription_plans_viewed:
+    destinations: both
+    ga4_name: anam_subscription_plans_viewed
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - surface
+      - offers_state
+  anam_subscription_interval_selected:
+    destinations: both
+    ga4_name: anam_subscription_interval_selected
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - surface
+      - billing_interval
+  anam_subscription_promotion_checked:
+    destinations: both
+    ga4_name: anam_subscription_promotion_checked
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - outcome
+  anam_subscription_checkout_clicked:
+    destinations: both
+    ga4_name: anam_subscription_checkout_clicked
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - surface
+      - plan
+      - billing_interval
+  anam_subscription_checkout_opened:
+    destinations: both
+    ga4_name: anam_subscription_checkout_opened
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - checkout_kind
+      - plan
+      - billing_interval
+  anam_subscription_checkout_completed:
+    destinations: both
+    ga4_name: anam_subscription_checkout_completed
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - checkout_kind
+      - plan
+      - billing_interval
+  anam_subscription_checkout_abandoned:
+    destinations: both
+    ga4_name: anam_subscription_checkout_abandoned
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - plan
+      - billing_interval
+  anam_subscription_checkout_failed:
+    destinations: both
+    ga4_name: anam_subscription_checkout_failed
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - failure_point
+      - reason
+  anam_subscription_support_clicked:
+    destinations: both
+    ga4_name: anam_subscription_support_clicked
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - surface
+  anam_subscription_manage_clicked:
+    destinations: both
+    ga4_name: anam_subscription_manage_clicked
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - action
+  anam_subscription_block_viewed:
+    destinations: both
+    ga4_name: anam_subscription_block_viewed
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - block_kind
+  anam_subscription_block_action_clicked:
+    destinations: both
+    ga4_name: anam_subscription_block_action_clicked
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - block_kind
+      - action
+  anam_subscription_reconcile_completed:
+    destinations: both
+    ga4_name: anam_subscription_reconcile_completed
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - block_kind
+      - trigger
+      - outcome
+  anam_subscription_gate_clicked:
+    destinations: both
+    ga4_name: anam_subscription_gate_clicked
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - gate
+      - capability
+  anam_app_error_viewed:
+    destinations: both
+    ga4_name: anam_app_error_viewed
+    where: fe
+    props:
+      - account_id
+      - subscription_status
+      - account_age_bucket
+      - page
 aliases:
   signup: anam_signed_up
   sign_up: anam_signed_up
