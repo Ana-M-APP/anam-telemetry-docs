@@ -290,3 +290,40 @@ The web app tracker accepts at most five underscore-separated segments and rejec
 | `anam_onboarding_welcome_record_viewed`    | fe    | Every arrival at the record step (`excerpt_kind`: generated, silent, no_test)                                                                                         |
 
 Each "Generate record" ends in exactly one of `anam_onboarding_welcome_voice_processed`, `anam_onboarding_welcome_voice_failed` or `anam_onboarding_welcome_voice_cancelled`. `skip_stage` and `excerpt_kind` avoid the reserved names `stage` (bounded to signup failure stages by the allowlist) and `source` (adapter envelope).
+
+## First-use journey (catalog 0.10.0)
+
+Requested by Christian on 2026-12-09: live in Mixpanel and GA4. The step-by-step path from signup to the first real session, so funnels can answer: did the person see the welcome to the end, did they create a patient before or inside the new-session flow, did they reach the session screen, did they press "Start session" and "Start listening", which listening mode, did they request the record.
+
+Every event carries the **funnel context** `account_id`, `subscription_status` (trialing, active, past_due, canceled, unpaid, incomplete, none, other) and `account_age_bucket` (0_7d, 8_30d, 31_90d, 91_180d, 181d_plus, unknown; up to 90 days is the churn-risk window), as they were when the event happened. Bounded labels only: no names, patient or session ids, titles, times, transcripts or free text.
+
+| Event | Where | Meaning (extra props) |
+| --- | --- | --- |
+| `anam_page_viewed` | fe | A page of the authenticated app (`page`: route with ids replaced by `:id`, no query string). GA4 `anam_page_viewed`. |
+| `anam_customer_form_opened` | fe | The new patient form opened (`entry_point`: calendar_sidebar, app_sidebar, patients_page, session_picker, guest_association, booking_request, other). `session_picker` = inside the new-session flow. |
+| `anam_customer_form_submitted` | fe | The form saved a patient (`entry_point`). The server fact stays `anam_customer_created`. |
+| `anam_customer_form_cancelled` | fe | Closed without saving (`entry_point`). |
+| `anam_customer_picker_opened` | fe | "Select patient" opened (`entry_point`: session_form, other). |
+| `anam_session_form_opened` | fe | The new-session form opened (`entry_point`: calendar_button, calendar_slot, calendar_link, patient_page, legacy_agenda, other). |
+| `anam_session_form_submitted` | fe | The form's booking was accepted (`entry_point`, `recurring`). The server fact stays `anam_calendar_booking_created`. |
+| `anam_session_form_cancelled` | fe | Closed without saving (`entry_point`). |
+| `anam_calendar_booking_details_opened` | fe | The session details popup on the calendar (`session_started`: the clinical record already exists). GA4 `anam_booking_details_opened`. |
+| `anam_calendar_booking_action_clicked` | fe | A popup action (`action`: go_to_session, edit, close). GA4 `anam_booking_action_clicked`. |
+| `anam_session_page_viewed` | fe | A part of the session page (`view`: preparation, session, report; `record_state`: scheduled, started). |
+| `anam_session_preparation_action_clicked` | fe | A pre-session action (`action`: anamnesis, details, goals, go_to_session, start_with_session, add_venue, whatsapp, patient_profile). GA4 `anam_preparation_action_clicked`. |
+| `anam_session_start_clicked` | fe | "Start session" pressed (`surface`: session_tab). |
+| `anam_session_start_completed` | fe | The clinical record was created by that start (`surface`). |
+| `anam_session_start_failed` | fe | The start did not create it (`surface`). |
+| `anam_session_tab_changed` | fe | Transcription / highlights / notes / context tab (`tab`). Replaces the dropped legacy `session_tab_opened`. |
+| `anam_session_listening_clicked` | fe | "Start listening" / "Continue listening" (`resume`). GA4 `anam_listening_clicked`. |
+| `anam_session_listening_mode_selected` | fe | A listening card chosen (`mode`: online_tab, in_person_mic, desktop_app). GA4 `anam_listening_mode_selected`. |
+| `anam_session_listening_confirmed` | fe | "Transcrever" started the capture (`mode`). The capture fact stays `anam_session_recording_started`. GA4 `anam_listening_confirmed`. |
+| `anam_session_listening_cancelled` | fe | "Cancelar" in the modality dialog (`mode`, `unknown` before a choice). GA4 `anam_listening_cancelled`. |
+| `anam_session_listening_failed` | fe | The capture could not start (`mode`). GA4 `anam_listening_failed`. |
+| `anam_clinical_record_generate_clicked` | fe | "Generate report" pressed (`surface`: session_page, sessions_list). Replaces the dropped legacy `session_report_generate_clicked`. GA4 `anam_record_generate_clicked`. |
+| `anam_subscription_banner_viewed` | fe | The trial / subscription banner shown, once per kind per visit (`banner_kind`: trial, trial_ending, trial_ended, past_due, other; `trial_days_left_bucket`: ended, 1d, 2_3d, 4_7d, 8_15d, 16d_plus, unknown). |
+| `anam_subscription_banner_clicked` | fe | The banner clicked (`banner_kind`, `trial_days_left_bucket`). |
+| `anam_settings_updated` | fe | A setting saved (`setting`: the legacy event name without its verb, e.g. profile_timezone, reminder_toggle, theme, approach; `surface` when known). Replaces ~30 dropped legacy `profile_*` / `account_*` / `reminder_*` signals. |
+| `anam_onboarding_welcome_testimonial_clicked` | fe | A testimonial control on the welcome's first step (`control`: previous, next, pause, play; `flow_version`). GA4 `anam_welcome_testimonial_clicked`. |
+
+Welcome additions: `anam_onboarding_welcome_step_viewed`, `_completed` and `_dismissed` also carry `subscription_status` and `account_age_bucket`; `_dismissed` carries `method` (skip: "Skip introduction"; close: close button, Escape or a click outside).
