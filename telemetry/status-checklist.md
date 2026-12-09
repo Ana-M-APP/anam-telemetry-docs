@@ -138,6 +138,39 @@ Requested 2026-12-03. Mixpanel and GA4 (GA4 names `anam_welcome_*`). Christian a
 | `anam_onboarding_welcome_voice_skipped` | Mixpanel + GA4 | Browser. "Skip the test", with the stage it was skipped at. Requested 2026-12-03. | live |
 | `anam_onboarding_welcome_record_viewed` | Mixpanel + GA4 | Browser. Every arrival at the record step, with the excerpt kind. Requested 2026-12-03. | live |
 
+### First-use journey (0.10.0)
+
+Requested 2026-12-09. Mixpanel and GA4. Signup to first real session, step by step. Every event carries `account_id`, `subscription_status` and `account_age_bucket` (funnels by trial status and Account lifetime, up to 90 days = churn risk). The welcome `step_viewed` / `completed` / `dismissed` events gain the same two props, and `dismissed` gains `method` (skip or close).
+
+| Event | Destination | Decision | Status |
+| --- | --- | --- | --- |
+| `anam_page_viewed` | Mixpanel + GA4 | Browser. Page reached in the app, route label with ids as `:id`. Requested 2026-12-09. | live |
+| `anam_customer_form_opened` | Mixpanel + GA4 | Browser. New patient form opened, with where from (sidebar, patients page, inside the new-session flow, …). Requested 2026-12-09. | live |
+| `anam_customer_form_submitted` | Mixpanel + GA4 | Browser. Patient saved from the form, with where from. Requested 2026-12-09. | live |
+| `anam_customer_form_cancelled` | Mixpanel + GA4 | Browser. Form closed without saving, with where from. Requested 2026-12-09. | live |
+| `anam_customer_picker_opened` | Mixpanel + GA4 | Browser. "Select patient" opened from the new-session form. Requested 2026-12-09. | live |
+| `anam_session_form_opened` | Mixpanel + GA4 | Browser. New-session form opened (button, calendar slot, link, patient page). Requested 2026-12-09. | live |
+| `anam_session_form_submitted` | Mixpanel + GA4 | Browser. New-session form accepted, recurring or not. Requested 2026-12-09. | live |
+| `anam_session_form_cancelled` | Mixpanel + GA4 | Browser. New-session form closed without saving. Requested 2026-12-09. | live |
+| `anam_calendar_booking_details_opened` | Mixpanel + GA4 | Browser. Session details popup opened on the calendar. Requested 2026-12-09. | live |
+| `anam_calendar_booking_action_clicked` | Mixpanel + GA4 | Browser. Popup action: go to session, edit, close. Requested 2026-12-09. | live |
+| `anam_session_page_viewed` | Mixpanel + GA4 | Browser. Pre-session, session or report view of the session page; scheduled or started. Requested 2026-12-09. | live |
+| `anam_session_preparation_action_clicked` | Mixpanel + GA4 | Browser. Pre-session action: anamnesis, details, goals, go to session, start with this session, add link, WhatsApp, patient profile. Requested 2026-12-09. | live |
+| `anam_session_start_clicked` | Mixpanel + GA4 | Browser. "Start session" pressed. Requested 2026-12-09. | live |
+| `anam_session_start_completed` | Mixpanel + GA4 | Browser. The start created the clinical record. Requested 2026-12-09. | live |
+| `anam_session_start_failed` | Mixpanel + GA4 | Browser. The start failed. Requested 2026-12-09. | live |
+| `anam_session_tab_changed` | Mixpanel + GA4 | Browser. Session tab (transcription, highlights, notes, context); replaces dropped `session_tab_opened`. Requested 2026-12-09. | live |
+| `anam_session_listening_clicked` | Mixpanel + GA4 | Browser. "Start listening" / "Continue listening". Requested 2026-12-09. | live |
+| `anam_session_listening_mode_selected` | Mixpanel + GA4 | Browser. Listening card chosen: online tab, in-person microphone, desktop app. Requested 2026-12-09. | live |
+| `anam_session_listening_confirmed` | Mixpanel + GA4 | Browser. "Transcrever" started the capture. Requested 2026-12-09. | live |
+| `anam_session_listening_cancelled` | Mixpanel + GA4 | Browser. "Cancelar" in the modality dialog. Requested 2026-12-09. | live |
+| `anam_session_listening_failed` | Mixpanel + GA4 | Browser. The capture could not start. Requested 2026-12-09. | live |
+| `anam_clinical_record_generate_clicked` | Mixpanel + GA4 | Browser. "Generate report" pressed; replaces dropped `session_report_generate_clicked`. Requested 2026-12-09. | live |
+| `anam_subscription_banner_viewed` | Mixpanel + GA4 | Browser. Trial / subscription banner shown, kind and trial days left bucket. Requested 2026-12-09. | live |
+| `anam_subscription_banner_clicked` | Mixpanel + GA4 | Browser. Banner clicked, kind and trial days left bucket. Requested 2026-12-09. | live |
+| `anam_settings_updated` | Mixpanel + GA4 | Browser. A setting saved; replaces ~30 dropped `profile_*` / `account_*` / `reminder_*` signals. Requested 2026-12-09. | live |
+| `anam_onboarding_welcome_testimonial_clicked` | Mixpanel + GA4 | Browser. Testimonial control on the welcome (previous, next, pause, play). Requested 2026-12-09. | live |
+
 ## 5. Backlog / not live
 
 HOLD wave-1 (ainda emitidos com nome inventário antigo), pageviews, stubs de catálogo / matriz pendente.
