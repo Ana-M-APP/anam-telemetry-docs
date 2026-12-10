@@ -214,12 +214,14 @@ Success metrics count unique Ana M users by channel. Account creation and user s
 
 | Event | When |
 | --- | --- |
-| `anam_inbox_connection_unavailable` | Inbox SSE gives up after bounded reconnect failures (`failure_count`, optional `error_code`) |
-| `anam_inbox_stream_rate_limited` | Inbox grant/stream returns 429 (`retry_after_seconds`) |
-| `anam_calendar_stream_grant_failed` | Calendar change-stream grant fails with capacity / forbidden / unavailable (`error_code`) — not planned TTL renewals |
+| `anam_inbox_connection_unavailable` | Once per outage, at its sixth inbox stream failure with the page visible and the device online (`failure_count`; `error_code` names the step and its status or kind, such as `grant_503` or `stream_network`) |
+| `anam_inbox_stream_rate_limited` | Inbox grant/stream returns 429 (`retry_after_seconds`) — not `notification_stream_capacity` |
+| `anam_calendar_stream_grant_failed` | Calendar change-stream grant fails with rate limit / forbidden / unavailable (`error_code`) — not planned TTL renewals nor `stream_grant_capacity` |
 | `anam_calendar_bookings_refresh_failed` | Bookings window refresh fails (`error_code`) — not every successful invalidation GET |
 
 Do not emit on successful grant mint, intentional abort/reconnect, or coalesced bookings refreshes.
+
+A capacity refusal (`notification_stream_capacity`, `stream_grant_capacity`) is an expected wait: the person's live feeds are all in use by other tabs. It sends nothing to Sentry. The server logs `stream_authority_capacity_reached` with `kind`, `purpose` and `retryAfterSeconds`.
 
 ## Website signup funnel — catalog 0.6.1
 
