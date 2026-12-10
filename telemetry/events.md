@@ -152,8 +152,8 @@ Subscription commercial attrs mirror to Intercom **Company**, not People.
 Do **not** emit `language` on People.
 Email/name/phone belong on **People**, not on product event properties.
 Mixpanel browser geo is on (`ip: true`) for Country/Region/City. Session Replay
-and autocapture use privacy-safe defaults (mask text/inputs; no clinical
-element text). GA4 browser geo depends on GTM + consent on the same `G-`
+and heatmaps are off: a recording copies element attributes, which hold patient
+names. Autocapture sends no element text, labels, links or page path. GA4 browser geo depends on GTM + consent on the same `G-`
 stream. Server GA4 MP `ip_override` / Mixpanel `ip` only on user-facing API
 tracks with a real client IP — never Stripe webhooks.
 

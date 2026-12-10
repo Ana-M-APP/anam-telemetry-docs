@@ -58,9 +58,10 @@ Contrato completo: [`isolation.md`](./isolation.md).
 | Mixpanel browser geo | `ip: true` — Country / Region / City enrichment |
 | GA4 browser geo | Depende de GTM + consent no mesmo stream `G-` |
 | Server IP | GA4 MP `ip_override` / Mixpanel `ip` só em tracks de API user-facing com IP de cliente confiável — **nunca** em webhooks Stripe |
-| Session Replay (Mixpanel) | Privacy-safe: máscara 100% de texto/inputs; sem element text / form values; sem canvas/network clínicos |
+| Session Replay (Mixpanel) | **Desligado**, com o heatmap, por decisão do owner em 2026-12-09. A gravação mascara texto e inputs, mas copia todos os atributos dos elementos na tela, e `aria-label` e `title` do app têm nome de paciente. O SDK não tem opção nem hook para deixá-los de fora. Religar só com prova, no payload, de que nenhum dado de paciente sai |
+| Cliques (autocapture) | Sem texto, valores de formulário, `aria-label`, `title`, `href`, `name` nem caminho da página |
 | Autocapture | Defaults seguros (sem vazar texto clínico) |
-| Authenticated shell | Session Replay clínico **off** no sentido de não expor PHI; masking agressivo onde Replay existir |
+| Authenticated shell | Session Replay **off** |
 
 ---
 
