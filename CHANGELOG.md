@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Session Replay off
+
+- Record the owner's decision of 2026-12-09: Mixpanel Session Replay and heatmaps are off, and click events carry no element labels, links or page path. A recording copies element attributes, which hold patient names in the app. No event, property or destination changed; catalog version stays `0.11.0`.
+
 ## 0.11.0 — First use and payment, the steps without an event
 
 - Add 25 events requested by Christian on 2026-12-09, live from first delivery in Mixpanel and GA4: the agenda of a new account being prepared, patient and session forms that did not save, blocked listening and interrupted recordings, notes, the record copied, plans, billing period, coupon result, checkout, support, subscription management, blocked screens, plan gates and the error screen. `anam_calendar_booking_action_clicked` gains `surface` and `anam_session_listening_failed` gains `reason`. Bounded labels only: no coupon code, price, address, id or free text.
