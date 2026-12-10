@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Live feed capacity is not reported
+
+- Describe when the inbox and calendar stream events are sent after anam-monorepo #1079: an inbox outage is reported once, with its real cause, and a tab refused because the person's live feeds are all in use is not reported. Descriptions only: no event, property or destination changed; catalog version stays `0.11.0`.
+
 ## Unreleased — Session Replay off
 
 - Record the owner's decision of 2026-12-09: Mixpanel Session Replay and heatmaps are off, and click events carry no element labels, links or page path. A recording copies element attributes, which hold patient names in the app. No event, property or destination changed; catalog version stays `0.11.0`.

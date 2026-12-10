@@ -696,7 +696,7 @@ events:
       - link_type
       - surface
   # Inbox / calendar realtime reliability (ops only — never Mixpanel/GA4 product lexicon).
-  # Emit on terminal or capacity failures only; never on successful grant renewals or bookings GETs.
+  # Emit on terminal failures and rate limits only; never on capacity refusals, successful grant renewals or bookings GETs.
   anam_inbox_connection_unavailable:
     destinations: ops_only
     where: fe
