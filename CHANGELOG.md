@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Gold standard method
+
+- Add `telemetry/gold-standard.md`: the method used for the first-use and payment journeys (questions first, event layers with ways out, per-event allowlist, funnel context on every journey event, identity from website to app, live release, tracking plan as code, quality gates and the reference dashboard). No event, property or destination changed; catalog version stays `0.11.0`.
+
 ## Unreleased — Live feed capacity is not reported
 
 - Describe when the inbox and calendar stream events are sent after anam-monorepo #1079: an inbox outage is reported once, with its real cause, and a tab refused because the person's live feeds are all in use is not reported. Descriptions only: no event, property or destination changed; catalog version stays `0.11.0`.

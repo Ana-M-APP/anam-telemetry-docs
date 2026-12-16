@@ -12,6 +12,7 @@ Teammates abrem este repo (`Ana-M-APP/anam-telemetry-docs`) — **não** o Proje
 | Doc | Papel |
 | --- | --- |
 | [`events.yaml`](./events.yaml) | **Machine SoT** — catálogo `0.11.0`: eventos, destinos, aliases, `fe_suppressed`, allowlist de identity |
+| [`gold-standard.md`](./gold-standard.md) | **Método** — como instrumentar uma jornada nova (perguntas → eventos → contexto de funil → identidade → gates de qualidade → dashboard) |
 | [`signup.md`](./signup.md) | Signup channel, currency and deduplication contract |
 | [`events.md`](./events.md) | Espelho humano do catálogo (review); codegen **não** lê MD |
 | [`status-checklist.md`](./status-checklist.md) | Checklist operacional por domínio — Edit / Comment / Status (`live` \| `in review`) |

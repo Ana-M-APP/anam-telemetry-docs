@@ -10,6 +10,7 @@ Ana M **telemetry** documentation — public source of truth for the event catal
 
 | Path | Role |
 | --- | --- |
+| [`telemetry/gold-standard.md`](./telemetry/gold-standard.md) | How to instrument a new journey (the method) |
 | [`telemetry/events.yaml`](./telemetry/events.yaml) | Machine SoT (catalog `0.11.0`) |
 | [`telemetry/events.md`](./telemetry/events.md) | Human-readable mirror |
 | [`telemetry/status-checklist.md`](./telemetry/status-checklist.md) | Live vs in review (Mixpanel/GA liberation) |
